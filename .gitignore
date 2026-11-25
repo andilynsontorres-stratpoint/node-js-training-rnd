@@ -10,3 +10,13 @@ coverage/
 *.db
 .env
 .env.test
+
+# Day 0 Task API scaffold (see task-api/README.md)
+task-api/node_modules/
+task-api/src/generated/
+task-api/.env
+task-api/.env.*
+!task-api/.env.example
+task-api/*.db
+task-api/coverage/
+task-api/dist/

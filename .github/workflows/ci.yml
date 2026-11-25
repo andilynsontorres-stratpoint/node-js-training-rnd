@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  # Husky fails in CI where its git hooks path may be unavailable.
+  HUSKY: "0"
+  DATABASE_URL: "file:./dev.db"
+
+jobs:
+  verify:
+    name: lint, typecheck, test, migrate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: task-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: task-api/.nvmrc
+          cache: npm
+          cache-dependency-path: task-api/package-lock.json
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+      - run: npm test
+      - run: npm run db:deploy
