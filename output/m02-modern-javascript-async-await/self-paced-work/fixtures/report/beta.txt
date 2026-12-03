@@ -1,0 +1,3 @@
+Beta report.
+This one is longer so the byte count differs from alpha.txt.
+The .md next door must be ignored by the .txt filter.

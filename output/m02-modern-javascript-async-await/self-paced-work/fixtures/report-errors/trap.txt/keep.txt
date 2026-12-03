@@ -1,0 +1,2 @@
+This directory is named `trap.txt` so the `.txt` filter selects it and `readFile` fails
+with EISDIR. That exercises the per-entry catch and proves the `cause` chain.
