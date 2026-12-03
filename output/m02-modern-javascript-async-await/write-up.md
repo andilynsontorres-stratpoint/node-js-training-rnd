@@ -2,7 +2,7 @@
 
 > Reference build for the Async Toolkit lab. Repo:
 > [andilynsontorres-stratpoint/m02-async-toolkit](https://github.com/andilynsontorres-stratpoint/m02-async-toolkit) ·
-> local copy: `output/m02-modern-javascript-async-await/m02-async-toolkit/`.
+> module files mirrored in `output/m02-modern-javascript-async-await/` in the main training repo.
 
 ## What I built
 
