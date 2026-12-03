@@ -6,8 +6,9 @@
 ## What I built
 
 - **Repo:** [andilynsontorres-stratpoint/m01-hello-node](https://github.com/andilynsontorres-stratpoint/m01-hello-node)
-  — created as a **public** repo, per program convention. Local copy:
-  `output/m01-dev-environment-git-github/m01-hello-node/`.
+  — created as a **public** repo, per program convention. Its module files are mirrored in
+  `output/m01-dev-environment-git-github/` inside the main training repo; the GitHub repo remains
+  the source of the PR and merge history.
 - **Script:** `hello-node.mjs`, a dependency-free ESM script. Running `node hello-node.mjs` prints
   `Hello from Node.js, trainee!` (verified on `main` after the merge).
 - **Toolchain files:** `.nvmrc` pinning `24` (Node 24 LTS, despite this machine running Node 26.13.0),

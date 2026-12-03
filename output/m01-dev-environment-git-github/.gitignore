@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local databases and secrets (commit .env.example instead)
+*.db
+.env
+.env.test
+!.env.example
+
+# Generated Prisma client
+src/generated/prisma/
