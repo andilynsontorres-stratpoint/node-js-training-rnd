@@ -23,6 +23,7 @@ run.
 | `docs/arch-docs/`, `docs/prd/` | Authoritative architecture and product documents |
 | `task-api/` | Day 0 Task API scaffold (see `task-api/README.md`) |
 | `knowledge/` | Shared rules, prompts, patterns and retros |
+| `output/` | Completed module builds, write-ups, teaching material and validation evidence |
 | `.github/workflows/ci.yml` | CI for the scaffold (lint, format, typecheck, test, migrate) |
 
 ## Backend coding standards
@@ -61,6 +62,13 @@ run.
 Run from `task-api/`: `npm run lint`, `npm run format:check`, `npm run build`, `npm test`,
 `npm audit`. All must pass before a PR is merged. `npm run db:generate` must be rerun after any
 schema change.
+
+## Module workflow (Build-to-Teach)
+
+Follow `knowledge/rules/build-to-teach-workflow.md`. The order is: evaluate → plan → apply (capturing
+real command output as each task finishes) → validate → write the teaching artifacts → verify the
+material in a fresh folder → commit. Teaching material is a derivative of the working build, so never
+write the write-up or self-paced material before the build exists, and never commit unless asked.
 
 ## Day 0 / Day 1 boundary
 
