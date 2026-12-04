@@ -1,0 +1,16 @@
+{
+  "name": "m03-self-paced-work",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent learner solution used to verify the M03 self-paced material",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "gen:log": "node scripts/generate-log.mjs",
+    "log-report": "node src/cli.mjs",
+    "server": "node src/server.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
