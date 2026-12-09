@@ -1,0 +1,24 @@
+{
+  "name": "m04-typescript-toolkit-self-paced",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-paced learner solution for M04: strict TypeScript toolkit + Task domain types",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx src/checks.ts",
+    "start": "tsx src/main.ts",
+    "strip": "node src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
