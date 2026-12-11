@@ -7,7 +7,7 @@
 
 - **Repo:** [andilynsontorres-stratpoint/m01-hello-node](https://github.com/andilynsontorres-stratpoint/m01-hello-node)
   — created as a **public** repo, per program convention. Its module files are mirrored in
-  `output/m01-dev-environment-git-github/` inside the main training repo; the GitHub repo remains
+  `output/m01-dev-environment-git-github/build/` inside the main training repo; the GitHub repo remains
   the source of the PR and merge history.
 - **Script:** `hello-node.mjs`, a dependency-free ESM script. Running `node hello-node.mjs` prints
   `Hello from Node.js, trainee!` (verified on `main` after the merge).

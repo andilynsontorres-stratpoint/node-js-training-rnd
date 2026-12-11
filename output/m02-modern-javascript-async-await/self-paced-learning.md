@@ -14,7 +14,7 @@ small utility, and prove it with `node:assert`.
 - **Workflow:** Create your own repo/folder, pin Node 24 in `.nvmrc`, work on a feature branch, and
   commit after each exercise. Run every file with `node <file>.mjs`.
 - **When stuck:** read the hint, then the Node docs, then write the smallest failing self-check you
-  can. Do not skip to the reference build in `output/m02-modern-javascript-async-await/` until you
+  can. Do not skip to the reference build in `output/m02-modern-javascript-async-await/build/` until you
   have attempted the exercise yourself.
 
 ## Learning objectives

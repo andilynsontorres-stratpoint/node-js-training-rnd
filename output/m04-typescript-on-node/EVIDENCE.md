@@ -1,7 +1,7 @@
 # M04 — Evidence log
 
 Runtime: pinned Node **v24.22.3** (`.nvmrc` = `24`), npm 11.19.1. The machine default is
-v26.13.0; every command below was run after `nvm use 24`. Build: `output/m04-typescript-on-node/`.
+v26.13.0; every command below was run after `nvm use 24`. Build: `output/m04-typescript-on-node/build/`.
 
 Failures are recorded, not hidden. E2 keeps the first `tsc --noEmit` run and its three errors,
 because those errors are the module's "what tripped me up" material.
@@ -196,4 +196,4 @@ Re-ran the gates from merged `main` (`244c703`) on a fresh `npm install`:
 - note: npm 11 also warned about `fsevents@2.3.3` (an optional macOS watch dependency of
   `chokidar`); no script in this module uses watch mode, so it was left unapproved.
 
-`output/m04-typescript-on-node/` is the mirror of merged `main`; `EVIDENCE.md` is module-only.
+`output/m04-typescript-on-node/build/` is the mirror of merged `main`; `EVIDENCE.md` is module-only.

@@ -346,7 +346,7 @@ env-file server exit=0
 * 9c84982 feat(cli): add streaming log-report generator and CLI
 ```
 
-- mirror verification (parent repo `output/m03-nodejs-runtime-npm/` after copying sources):
+- mirror verification (parent repo `output/m03-nodejs-runtime-npm/build/` after copying sources):
 
 ```
 ✓ a trailing slash still routes (/tasks/)

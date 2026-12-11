@@ -5,7 +5,7 @@
 
 ## Evidence checked
 
-- Module files: `output/m01-dev-environment-git-github/` (mirrored from the public repo; that working copy was clean before the move)
+- Module files: `output/m01-dev-environment-git-github/build/` (mirrored from the public repo; that working copy was clean before the move)
 - Remote: `origin` = `https://github.com/andilynsontorres-stratpoint/m01-hello-node.git`
 - Runtime/tools observed: Node `v26.13.0` (local), Git `2.56.0`, `gh` authenticated earlier in session
 - Script run: `node hello-node.mjs` → `Hello from Node.js, trainee!`

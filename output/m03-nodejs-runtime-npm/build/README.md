@@ -2,7 +2,7 @@
 
 M03 lab build: a streaming `log-report` CLI that aggregates newline-delimited access logs into a JSON report, and a bare `node:http` server with three JSON endpoints (hand-rolled routing and body parsing). Plain JavaScript (ESM), Node 24 LTS, zero runtime dependencies.
 
-Public repo: <https://github.com/andilynsontorres-stratpoint/m03-log-report-http>. Merged to `main` through [PR #1 (HTTP server)](https://github.com/andilynsontorres-stratpoint/m03-log-report-http/pull/1) and [PR #2 (log-report CLI)](https://github.com/andilynsontorres-stratpoint/m03-log-report-http/pull/2). Local build: `../m03-log-report-http/`. Captured commands/output: `EVIDENCE.md`.
+Public repo: <https://github.com/andilynsontorres-stratpoint/m03-log-report-http>. Merged to `main` through [PR #1 (HTTP server)](https://github.com/andilynsontorres-stratpoint/m03-log-report-http/pull/1) and [PR #2 (log-report CLI)](https://github.com/andilynsontorres-stratpoint/m03-log-report-http/pull/2). This folder is the mirror of merged `main`; the clone used during Apply lives outside the training repo. Captured commands/output: `../EVIDENCE.md`.
 
 ## Requirements
 
@@ -86,7 +86,7 @@ node scripts/verify.mjs
 | `node scripts/naive-readfile.mjs` on same file | default | ~407 MB RSS at exit (loads full file into a string) |
 | same naive script | `--max-old-space-size=64` | **exited 134 (OOM / GC thrash)** |
 
-The CLI streams: it parses line-by-line via a `Transform` with a bounded carry buffer; the naive control fails under the heap cap on the 100 MB input. (Exact numbers vary by machine; see `EVIDENCE.md`.)
+The CLI streams: it parses line-by-line via a `Transform` with a bounded carry buffer; the naive control fails under the heap cap on the 100 MB input. (Exact numbers vary by machine; see `../EVIDENCE.md`.)
 
 ## What Express would remove (written from this server)
 
@@ -102,13 +102,16 @@ The point of the lab is exactly that pain: it’s small until it isn’t.
 
 ## npm hygiene notes (evidence captured)
 
-This build has **no runtime dependencies**; npm skills were demonstrated in a throwaway temp directory during Apply (see `EVIDENCE.md`). Key takeaways: prefer `npm ci` in clean checkouts/CI, review `package-lock.json` diffs, vet packages before installing (maintenance, scripts, install size), and understand lifecycle scripts (`pre*`/`post*`) can run arbitrary code on install. `npm audit` results depend on the registry snapshot and network access; in the recorded runs, `npm audit`/`npm outdated` were exercised with `--offline` after a cached install context where applicable.
+This build has **no runtime dependencies**; npm skills were demonstrated in a throwaway temp directory during Apply (see `../EVIDENCE.md`). Key takeaways: prefer `npm ci` in clean checkouts/CI, review `package-lock.json` diffs, vet packages before installing (maintenance, scripts, install size), and understand lifecycle scripts (`pre*`/`post*`) can run arbitrary code on install. `npm audit` results depend on the registry snapshot and network access; in the recorded runs, `npm audit`/`npm outdated` were exercised with `--offline` after a cached install context where applicable.
 
 ## Teaching artifacts
 
-- `EVIDENCE.md` — captured commands and output from the build.
-- `write-up.md` — module write-up, following the M03 template.
-- `self-paced-learning.md` — five-exercise self-paced lab derived from the evidence.
-- `self-paced-work/` — independent learner solution used to validate the lab.
-- `VALIDATION.md` — transcript of the material's commands, with findings and limits.
+This folder is only the build. The module artifacts sit one level up, in
+`output/m03-nodejs-runtime-npm/`:
+
+- `../EVIDENCE.md` — captured commands and output from the build.
+- `../write-up.md` — module write-up, following the M03 template.
+- `../self-paced-learning.md` — five-exercise self-paced lab derived from the evidence.
+- `../self-paced-work/` — independent learner solution used to validate the lab.
+- `../VALIDATION.md` — transcript of the material's commands, with findings and limits.
 

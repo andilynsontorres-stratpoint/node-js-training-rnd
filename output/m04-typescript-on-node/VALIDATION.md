@@ -1,7 +1,7 @@
 # M04 — Validation of the self-paced material
 
 Verifies `self-paced-learning.md` by running its commands in `self-paced-work/`, an independent
-learner solution that imports nothing from the reference build at `output/m04-typescript-on-node/`
+learner solution that imports nothing from the reference build at `output/m04-typescript-on-node/build/`
 (`grep -r "../" src package.json tsconfig.json` → no matches).
 
 Runtime: pinned Node **v24.22.3**, npm **11.19.1**, TypeScript **7.0.2**. The machine default shell

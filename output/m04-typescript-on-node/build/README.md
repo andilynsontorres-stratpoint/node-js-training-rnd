@@ -2,7 +2,7 @@
 
 The M02 async toolkit (`sleep`, `retry`, `withTimeout`, `mapLimit`) ported to strict TypeScript
 with generics, plus the Task domain types and a discriminated-union `Result<T, E>`. Zero
-`tsc --noEmit` errors; 12/12 self-checks green. Evidence: [`EVIDENCE.md`](./EVIDENCE.md).
+`tsc --noEmit` errors; 12/12 self-checks green. Evidence: [`../EVIDENCE.md`](../EVIDENCE.md).
 
 Pinned runtime: Node 24 LTS (`.nvmrc` = `24`), TypeScript 7.0.2, `@types/node` 24.19.2, tsx 4.23.15.
 
