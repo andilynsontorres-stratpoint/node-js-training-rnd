@@ -19,7 +19,7 @@ Use `node:string_decoder`'s `StringDecoder` and a `Transform` with `readableObje
 
 ## Out-of-tree module repos
 
-For training modules, build in a sibling repo (`../m0x-<slug>/`) with its own git history and public remote, then mirror final sources into `output/M0x-*/`. Keep `data/`-style generated fixtures git-ignored. This matches the M01/M02 convention and avoids nested-repo gitlinks and parent `.gitignore` churn. `knowledge/rules/build-to-teach-workflow.md` permits a nested repo but does not require one.
+For training modules, build in a sibling repo (`../m0x-<slug>/`) with its own git history and public remote, then mirror final sources into `output/M0x-*/build/`. Keep `data/`-style generated fixtures git-ignored. This matches the M01/M02 convention and avoids nested-repo gitlinks and parent `.gitignore` churn. `knowledge/rules/build-to-teach-workflow.md` permits a nested repo but does not require one.
 
 ## Offline npm in this environment
 

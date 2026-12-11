@@ -32,17 +32,22 @@ Stage 4 is not optional before stage 5. Stage 6 is not optional before declaring
 
 ```
 output/Mxx-<slug>/
+├── build/                      # the build — every runnable file lives here
 ├── EVIDENCE.md                 # verbatim commands + outputs, appended per task during /apply
 ├── write-up.md                 # trainee deliverable (module template headings)
 ├── self-paced-learning.md      # teach-next-cohort exercises derived from EVIDENCE.md
 ├── VALIDATION.md               # evidence that the material itself runs
-├── self-paced-work/            # learner solution used to verify the material
-└── mxx-<name>/                 # the build repo (own git history, own PRs)
+└── self-paced-work/            # learner solution used to verify the material
 ```
 
-The build repo may be a nested repository. Do not `git add` it into the parent: that stores a
-gitlink without `.gitmodules`. Decide explicitly between leaving it untracked (default, link it from
-the write-up), a real submodule, or a subtree.
+Nothing runnable sits at the module root: the build is always inside `build/`, and the documents
+next to it are the only things a reader has to distinguish. When a module's build already lives
+elsewhere in the repo (M05 builds on `task-api/`), the module folder holds artifacts only and says
+so in `output/README.md`.
+
+The build may be a nested repository. Do not `git add` it into the parent: that stores a gitlink
+without `.gitmodules`. Decide explicitly between leaving it untracked (default, link it from the
+write-up), a real submodule, or a subtree.
 
 ## EVIDENCE.md rules
 

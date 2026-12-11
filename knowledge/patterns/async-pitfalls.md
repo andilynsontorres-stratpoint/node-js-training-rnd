@@ -1,7 +1,7 @@
 # Async pitfalls that produce wrong-but-quiet results
 
 Discovered building and validating M02's async toolkit
-(`output/m02-modern-javascript-async-await/`). Each one passes a casual review and
+(`output/m02-modern-javascript-async-await/build/`). Each one passes a casual review and
 fails only under a specific input, so treat them as review checklist items.
 
 ## 1. A sentinel value is not a failure flag
