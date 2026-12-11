@@ -5,12 +5,12 @@ meta {
 }
 
 get {
-  url: http://localhost:3000/health
+  url: {{baseUrl}}/health
   body: none
   auth: none
 }
 
 assert {
   res.status: 200
-  res.body.status: ok
+  res.body.status: eq ok
 }

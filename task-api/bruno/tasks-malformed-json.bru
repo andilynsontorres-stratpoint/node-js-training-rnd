@@ -1,0 +1,25 @@
+meta {
+  name: Tasks - malformed JSON
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tasks
+  body: text
+  auth: none
+}
+
+body:text {
+  {
+}
+
+headers {
+  content-type: application/json
+}
+
+assert {
+  res.status: 400
+  res.body.error.code: eq MALFORMED_JSON
+  res.body.error.requestId: isString
+}
