@@ -1,0 +1,6 @@
+user_id|name|task_id|title|createdAt
+1|Ada Lovelace|7|Triage flaky Jest suite|2026-02-04 09:10:00
+2|Grace Hopper|13|Run npm audit in CI|2026-02-06 10:15:00
+3|Alan Turing|18|Build the SQL injection demo|2026-02-08 08:00:00
+4|Katherine Johnson|22|Draft the M06 write-up|2026-02-09 11:00:00
+5|Linus Torvalds|24|Sweep untagged tasks|2026-02-10 09:30:00

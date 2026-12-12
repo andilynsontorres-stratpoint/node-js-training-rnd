@@ -1,0 +1,12 @@
+--- perf_task: no index on (status, userId) ---
+QUERY PLAN
+`--SCAN perf_task
+--- perf_task: after CREATE INDEX perf_task_status_userId_idx ---
+QUERY PLAN
+`--SEARCH perf_task USING INDEX perf_task_status_userId_idx (status=? AND userId=?)
+--- perf_task: same query, index present but deliberately ignored (NOT INDEXED) ---
+QUERY PLAN
+`--SCAN perf_task
+--- Task: the real table already carries Task_userId_status_idx ---
+QUERY PLAN
+`--SEARCH Task USING INDEX Task_userId_status_idx (userId=? AND status=?)

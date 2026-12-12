@@ -1,0 +1,25 @@
+task_id|title|owner
+1|Pin Node.js 24 with .nvmrc|Ada Lovelace
+2|Write ESM import boundary tests|Ada Lovelace
+3|Document async error handling|Ada Lovelace
+4|Replace console.log with pino|Ada Lovelace
+5|Add request ID middleware tests|Ada Lovelace
+6|Sketch the users/tasks ERD|Ada Lovelace
+7|Triage flaky Jest suite|Ada Lovelace
+8|Validate env vars at startup|Grace Hopper
+9|Add helmet and CORS config|Grace Hopper
+10|Map Prisma errors to HTTP codes|Grace Hopper
+11|Write the migrate deploy CI step|Grace Hopper
+12|Audit pagination query params|Grace Hopper
+13|Run npm audit in CI|Grace Hopper
+14|Design the task_tags junction|Alan Turing
+15|Prove ON DELETE CASCADE|Alan Turing
+16|Write 20 graded SQL exercises|Alan Turing
+17|Explain EXPLAIN QUERY PLAN|Alan Turing
+18|Build the SQL injection demo|Alan Turing
+19|Seed the database idempotently|Katherine Johnson
+20|Model 1:N and M:N in Mermaid|Katherine Johnson
+21|Compare keyset vs OFFSET pagination|Katherine Johnson
+22|Draft the M06 write-up|Katherine Johnson
+23|Review the SQL style guide|Linus Torvalds
+24|Sweep untagged tasks|Linus Torvalds

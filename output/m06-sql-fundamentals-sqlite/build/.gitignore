@@ -1,0 +1,5 @@
+# The database is a build artifact: db/00-rebuild.sh regenerates it from db/*.sql.
+data/
+*.db
+*.db-journal
+*.db-wal

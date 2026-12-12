@@ -1,0 +1,10 @@
+stage|done
+before|8
+stage|done
+inside|10
+stage|done
+after_rollback|8
+stage|id|title|tag_count
+committed|99|Transaction witness|2
+stage|tag_rows
+after_delete|0

@@ -1,0 +1,25 @@
+id|title|name
+1|Add request-id middleware|Maria Mitchell
+2|Wire helmet defaults|Maria Mitchell
+3|Document the error envelope|Maria Mitchell
+4|Paginate the task list|Maria Mitchell
+5|Draft the OpenAPI stub|Maria Mitchell
+6|Refresh the README quickstart|Maria Mitchell
+7|Write the auth guard tests|Emmy Noether
+8|Lock down CORS origins|Emmy Noether
+9|Add structured log fields|Emmy Noether
+10|Trim the Docker notes|Emmy Noether
+11|Review the style guide|Emmy Noether
+12|Model the tag join table|Sophie Germain
+13|Prove the delete cascade|Sophie Germain
+14|Seed sample data|Sophie Germain
+15|Explain EXPLAIN QUERY PLAN|Sophie Germain
+16|Benchmark the composite index|Sophie Germain
+17|Audit the SQL injection demo|Hedy Lamarr
+18|Add a keyset pagination example|Hedy Lamarr
+19|Write the transaction exercise|Hedy Lamarr
+20|Collect the M06 screenshots|Hedy Lamarr
+21|Fix the NULL sort order|Margaret Hamilton
+22|Compare join strategies|Margaret Hamilton
+23|Sweep the untagged tasks|Margaret Hamilton
+24|Write the retro notes|Margaret Hamilton

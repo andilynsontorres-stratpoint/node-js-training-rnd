@@ -1,0 +1,14 @@
+task_id|title|tag
+1|Pin Node.js 24 with .nvmrc|backend
+1|Pin Node.js 24 with .nvmrc|docs
+2|Write ESM import boundary tests|backend
+2|Write ESM import boundary tests|research
+6|Sketch the users/tasks ERD|docs
+8|Validate env vars at startup|backend
+8|Validate env vars at startup|research
+9|Add helmet and CORS config|backend
+14|Design the task_tags junction|backend
+14|Design the task_tags junction|research
+15|Prove ON DELETE CASCADE|backend
+19|Seed the database idempotently|backend
+19|Seed the database idempotently|research

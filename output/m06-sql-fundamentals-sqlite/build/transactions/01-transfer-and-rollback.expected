@@ -1,0 +1,11 @@
+--- step 1: BEGIN, update, ROLLBACK ---
+user_1_done_inside_txn
+7
+user_1_done_after_rollback
+3
+--- step 2: BEGIN, insert task + tags, COMMIT ---
+task_id|title|tag_count
+25|Demonstrate a committed transaction|2
+--- step 3: BEGIN, DELETE task 25, COMMIT (cascade) ---
+task_tags_rows_left_for_25
+0

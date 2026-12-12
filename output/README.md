@@ -27,13 +27,14 @@ output/Mxx-<slug>/
 
 ## Modules
 
-| Module | `build/` contains | Teaching artifacts | Notes |
-| --- | --- | --- | --- |
-| `m01-dev-environment-git-github` | `hello-node.mjs` + toolchain files | write-up, self-paced-learning, VALIDATION | Written before the `EVIDENCE.md` / `self-paced-work/` rules; exercises were validated against the public repo and the evidence is cited inline in `VALIDATION.md` (PRs, commits, commands). |
-| `m02-modern-javascript-async-await` | async toolkit, `node:fs` refactor, event-loop demo, fixtures | write-up, self-paced-learning, VALIDATION | `EVIDENCE.md` is not present; captured output is quoted in `write-up.md` and `VALIDATION.md`. |
-| `m03-nodejs-runtime-npm` | `log-report` CLI + bare `node:http` server, scripts, fixture | EVIDENCE, write-up, self-paced-learning, VALIDATION | Full pipeline. Regenerate lab data with `node scripts/generate-log.mjs`. |
-| `m04-typescript-on-node` | strict TypeScript port of the toolkit + Task domain types | EVIDENCE, write-up, self-paced-learning, VALIDATION | Full pipeline. Run `npm install` in `build/` (and in `self-paced-work/`). |
-| `m05-express-task-api-v1` | — (build lives at `task-api/` in the repo root) | EVIDENCE, write-up, self-paced-learning, VALIDATION | Module folder holds teaching artifacts only. |
+| Module                              | `build/` contains                                                                                   | Teaching artifacts                                  | Notes                                                                                                                                                                                       |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `m01-dev-environment-git-github`    | `hello-node.mjs` + toolchain files                                                                  | write-up, self-paced-learning, VALIDATION           | Written before the `EVIDENCE.md` / `self-paced-work/` rules; exercises were validated against the public repo and the evidence is cited inline in `VALIDATION.md` (PRs, commits, commands). |
+| `m02-modern-javascript-async-await` | async toolkit, `node:fs` refactor, event-loop demo, fixtures                                        | write-up, self-paced-learning, VALIDATION           | `EVIDENCE.md` is not present; captured output is quoted in `write-up.md` and `VALIDATION.md`.                                                                                               |
+| `m03-nodejs-runtime-npm`            | `log-report` CLI + bare `node:http` server, scripts, fixture                                        | EVIDENCE, write-up, self-paced-learning, VALIDATION | Full pipeline. Regenerate lab data with `node scripts/generate-log.mjs`.                                                                                                                    |
+| `m04-typescript-on-node`            | strict TypeScript port of the toolkit + Task domain types                                           | EVIDENCE, write-up, self-paced-learning, VALIDATION | Full pipeline. Run `npm install` in `build/` (and in `self-paced-work/`).                                                                                                                   |
+| `m05-express-task-api-v1`           | — (build lives at `task-api/` in the repo root)                                                     | EVIDENCE, write-up, self-paced-learning, VALIDATION | Module folder holds teaching artifacts only.                                                                                                                                                |
+| `m06-sql-fundamentals-sqlite`       | hand-written SQL: schema, seed, 22 graded exercises, transaction, injection demo + fix, Mermaid ERD | EVIDENCE, write-up, self-paced-learning, VALIDATION | SQL only — no Node build, no `npm install`. Rebuild the database with `./db/00-rebuild.sh`; the `data/` file is generated and git-ignored. The second solution lives in `self-paced-work/`. |
 
 ## Verify a module still runs
 
@@ -49,6 +50,12 @@ cd output/m03-nodejs-runtime-npm/build && node scripts/verify.mjs
 
 # m04
 cd output/m04-typescript-on-node/build && npm install && npm run typecheck && npm run verify
+
+# m06
+cd output/m06-sql-fundamentals-sqlite/build && ./db/00-rebuild.sh && ./scripts/run-all.sh
+
+# m06 self-paced work (the second, independent solution)
+cd output/m06-sql-fundamentals-sqlite/self-paced-work && ./rebuild.sh && ./run-all.sh
 ```
 
 Each command runs inside `build/`, so relative imports and fixtures resolve exactly as they did when

@@ -1,0 +1,22 @@
+[
+  {
+    "label": "control (address that exists)",
+    "value": "maria@example.com",
+    "attack": false
+  },
+  {
+    "label": "always-true condition",
+    "value": "' OR '1'='1",
+    "attack": true
+  },
+  {
+    "label": "comment truncation",
+    "value": "' OR 1=1 -- ",
+    "attack": true
+  },
+  {
+    "label": "union forgery",
+    "value": "' UNION SELECT 99, 'attacker@example.com', 'Mallory' -- ",
+    "attack": true
+  }
+]

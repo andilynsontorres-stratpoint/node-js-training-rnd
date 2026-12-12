@@ -1,0 +1,2 @@
+QUERY PLAN
+`--SEARCH Task USING COVERING INDEX Task_userId_status_idx (userId=? AND status=?)

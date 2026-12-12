@@ -1,0 +1,25 @@
+id|title|dueDate
+1|Pin Node.js 24 with .nvmrc|2026-02-10 17:00:00
+8|Validate env vars at startup|2026-02-11 17:00:00
+2|Write ESM import boundary tests|2026-02-12 12:00:00
+14|Design the task_tags junction|2026-02-12 17:00:00
+9|Add helmet and CORS config|2026-02-13 17:00:00
+19|Seed the database idempotently|2026-02-13 17:00:00
+15|Prove ON DELETE CASCADE|2026-02-14 12:00:00
+6|Sketch the users/tasks ERD|2026-02-14 17:00:00
+23|Review the SQL style guide|2026-02-28 17:00:00
+3|Document async error handling|2026-03-02 17:00:00
+10|Map Prisma errors to HTTP codes|2026-03-09 17:00:00
+20|Model 1:N and M:N in Mermaid|2026-03-11 17:00:00
+4|Replace console.log with pino|2026-03-16 17:00:00
+11|Write the migrate deploy CI step|2026-03-20 17:00:00
+16|Write 20 graded SQL exercises|2026-03-25 17:00:00
+7|Triage flaky Jest suite|2026-04-01 17:00:00
+17|Explain EXPLAIN QUERY PLAN|2026-04-08 17:00:00
+13|Run npm audit in CI|2026-04-15 17:00:00
+21|Compare keyset vs OFFSET pagination|2026-05-04 17:00:00
+24|Sweep untagged tasks|2026-06-01 17:00:00
+5|Add request ID middleware tests|NULL
+12|Audit pagination query params|NULL
+18|Build the SQL injection demo|NULL
+22|Draft the M06 write-up|NULL

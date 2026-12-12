@@ -1,0 +1,8 @@
+task_id|title|owner
+1|Pin Node.js 24 with .nvmrc|Ada Lovelace
+2|Write ESM import boundary tests|Ada Lovelace
+8|Validate env vars at startup|Grace Hopper
+9|Add helmet and CORS config|Grace Hopper
+14|Design the task_tags junction|Alan Turing
+15|Prove ON DELETE CASCADE|Alan Turing
+19|Seed the database idempotently|Katherine Johnson

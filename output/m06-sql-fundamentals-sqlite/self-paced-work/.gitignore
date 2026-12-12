@@ -1,0 +1,6 @@
+# Generated database: rebuild.sh recreates it from schema.sql + seed.sql.
+data/
+*.db
+*.db-journal
+*.db-wal
+node_modules/

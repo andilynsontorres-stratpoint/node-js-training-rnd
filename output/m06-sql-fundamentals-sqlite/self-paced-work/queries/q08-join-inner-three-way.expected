@@ -1,0 +1,12 @@
+id|title|name
+1|Add request-id middleware|api
+2|Wire helmet defaults|api
+3|Document the error envelope|api
+4|Paginate the task list|api
+6|Refresh the README quickstart|api
+7|Write the auth guard tests|api
+8|Lock down CORS origins|api
+12|Model the tag join table|api
+13|Prove the delete cascade|api
+17|Audit the SQL injection demo|api
+21|Fix the NULL sort order|api
