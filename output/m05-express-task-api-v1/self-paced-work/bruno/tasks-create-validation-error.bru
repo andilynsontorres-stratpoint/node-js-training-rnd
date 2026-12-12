@@ -1,0 +1,27 @@
+meta {
+  name: Tasks - create validation error
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tasks
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "",
+    "status": "nope",
+    "extra": true
+  }
+}
+
+assert {
+  res.status: 400
+  res.body.error.code: eq VALIDATION_ERROR
+  res.body.error.message: eq Request validation failed
+  res.body.error.requestId: isString
+  res.body.error.details: isArray
+}

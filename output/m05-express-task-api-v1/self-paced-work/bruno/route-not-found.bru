@@ -1,0 +1,18 @@
+meta {
+  name: Route - not found
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/v1/nope
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: 404
+  res.body.error.code: eq NOT_FOUND
+  res.body.error.message: eq Route not found
+  res.body.error.requestId: isString
+}

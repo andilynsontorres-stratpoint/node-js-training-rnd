@@ -1,0 +1,10 @@
+node_modules/
+src/generated/
+dist/
+coverage/
+*.db
+*.db-journal
+.env
+.env.*
+!.env.example
+.DS_Store

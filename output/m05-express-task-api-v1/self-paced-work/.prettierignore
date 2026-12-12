@@ -1,0 +1,6 @@
+node_modules/
+src/generated/
+package-lock.json
+coverage/
+dist/
+*.db
