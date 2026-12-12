@@ -29,6 +29,7 @@ model Task {
   status      String     @default("todo")
   dueDate     DateTime?
   priority    Int?
+  completedAt DateTime?
   userId      Int
   user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   tags        TaskTag[]

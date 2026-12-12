@@ -1,58 +1,49 @@
 import type { Request, Response } from "express";
-import { NotFoundError } from "../errors.ts";
+import type {
+  CreateTaskInput,
+  ListTasksQuery,
+  TaskParams,
+  UpdateTaskInput,
+} from "../schemas/task.ts";
 import {
   createTask,
   deleteTask,
   getTaskById,
   listTasks,
   updateTask,
-} from "../store/tasks.store.ts";
-import type { CreateTaskInput, Task, UpdateTaskInput } from "../types/task.ts";
-import {
-  parseCreateTaskBody,
-  parseTaskId,
-  parseUpdateTaskBody,
-} from "../validation/task.validation.ts";
+} from "../services/tasks.service.ts";
 
-type TaskParams = { id: string };
-
-export function listTasksHandler(_req: Request, res: Response<{ data: Task[] }>): void {
-  res.status(200).json({ data: listTasks() });
+export async function listTasksHandler(_req: Request, res: Response): Promise<void> {
+  const query = res.locals.validatedQuery as ListTasksQuery;
+  const result = await listTasks(query);
+  res.status(200).json(result);
 }
 
-export function createTaskHandler(req: Request<unknown, Task, unknown>, res: Response<Task>): void {
-  const input: CreateTaskInput = parseCreateTaskBody(req.body);
-  const task = createTask(input);
+export async function createTaskHandler(
+  req: Request<unknown, unknown, CreateTaskInput>,
+  res: Response,
+): Promise<void> {
+  const task = await createTask(req.body);
   res.status(201).json(task);
 }
 
-export function getTaskHandler(req: Request<TaskParams>, res: Response<Task>): void {
-  const id = parseTaskId(req.params.id);
-  const task = getTaskById(id);
-  if (!task) {
-    throw new NotFoundError("Task not found");
-  }
+export async function getTaskHandler(_req: Request, res: Response): Promise<void> {
+  const { id } = res.locals.validatedParams as TaskParams;
+  const task = await getTaskById(id);
   res.status(200).json(task);
 }
 
-export function patchTaskHandler(
-  req: Request<TaskParams, Task, unknown>,
-  res: Response<Task>,
-): void {
-  const id = parseTaskId(req.params.id);
-  const input: UpdateTaskInput = parseUpdateTaskBody(req.body);
-  const task = updateTask(id, input);
-  if (!task) {
-    throw new NotFoundError("Task not found");
-  }
+export async function patchTaskHandler(
+  req: Request<unknown, unknown, UpdateTaskInput>,
+  res: Response,
+): Promise<void> {
+  const { id } = res.locals.validatedParams as TaskParams;
+  const task = await updateTask(id, req.body);
   res.status(200).json(task);
 }
 
-export function deleteTaskHandler(req: Request<TaskParams>, res: Response): void {
-  const id = parseTaskId(req.params.id);
-  const deleted = deleteTask(id);
-  if (!deleted) {
-    throw new NotFoundError("Task not found");
-  }
+export async function deleteTaskHandler(_req: Request, res: Response): Promise<void> {
+  const { id } = res.locals.validatedParams as TaskParams;
+  await deleteTask(id);
   res.status(204).send();
 }

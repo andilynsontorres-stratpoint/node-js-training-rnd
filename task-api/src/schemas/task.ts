@@ -1,19 +1,29 @@
 import { z } from "zod";
 
-// Zod is the request contract. These schemas and their inferred types are the
-// Day 1 interface for handlers; no Day 0 route consumes them yet.
+// Zod is the request contract. Handlers/services receive only validated,
+// inferred types from these schemas (never raw req.body / req.query).
 export const taskStatusSchema = z.enum(["todo", "in_progress", "done"]);
 
-export const createTaskSchema = z.object({
+const taskBaseSchema = z.object({
   title: z.string().trim().min(1).max(200),
   description: z.string().max(2000).optional(),
-  status: taskStatusSchema.default("todo"),
+  status: taskStatusSchema,
   dueDate: z.iso.datetime().optional(),
   priority: z.number().int().min(0).max(5).optional(),
   userId: z.number().int().positive(),
 });
 
-export const updateTaskSchema = createTaskSchema.partial();
+export const createTaskSchema = taskBaseSchema.extend({
+  status: taskStatusSchema.default("todo"),
+  // Default keeps M05-style clients (Bruno v1 create body) working; v2 can still send userId.
+  userId: z.number().int().positive().default(1),
+});
+
+export const updateTaskSchema = taskBaseSchema
+  .partial()
+  .refine((value) => Object.keys(value).length > 0, {
+    message: "At least one field must be provided",
+  });
 
 export const taskParamsSchema = z.object({
   id: z.coerce.number().int().positive(),
@@ -21,10 +31,10 @@ export const taskParamsSchema = z.object({
 
 export const listTasksQuerySchema = z.object({
   status: taskStatusSchema.optional(),
-  q: z.string().trim().max(100).optional(),
+  q: z.string().trim().min(1).max(100).optional(),
   page: z.coerce.number().int().positive().default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
-  sort: z.enum(["createdAt", "title", "status"]).default("createdAt"),
+  sort: z.enum(["createdAt", "title", "status", "priority", "dueDate"]).default("createdAt"),
   order: z.enum(["asc", "desc"]).default("desc"),
 });
 

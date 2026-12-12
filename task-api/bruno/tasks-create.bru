@@ -20,7 +20,7 @@ body:json {
 
 assert {
   res.status: 201
-  res.body.id: isString
+  res.body.id: isNumber
   res.body.title: eq Write M05
   res.body.status: eq todo
 }
