@@ -1,20 +1,15 @@
-import { beforeEach, describe, expect, it } from "@jest/globals";
+import { afterAll, beforeEach, describe, expect, it } from "@jest/globals";
 import request from "supertest";
 import { app } from "./helpers/app.ts";
-import { prisma } from "../src/db.ts";
-
-async function resetDb(): Promise<void> {
-  await prisma.task.deleteMany();
-  await prisma.user.upsert({
-    where: { id: 1 },
-    update: {},
-    create: { id: 1, email: "validation.user@example.test", name: "Validation User" },
-  });
-}
+import { disconnectDatabase, resetDatabase } from "./helpers/db.ts";
 
 describe("Zod request contract", () => {
   beforeEach(async () => {
-    await resetDb();
+    await resetDatabase();
+  });
+
+  afterAll(async () => {
+    await disconnectDatabase();
   });
 
   it("rejects unknown body keys instead of silently dropping them", async () => {

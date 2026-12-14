@@ -7,7 +7,7 @@ on:
 env:
   # Husky fails in CI where its git hooks path may be unavailable.
   HUSKY: "0"
-  DATABASE_URL: "file:./dev.db"
+  DATABASE_URL: "file:./test.db"
 
 jobs:
   verify:
@@ -25,8 +25,9 @@ jobs:
           cache-dependency-path: task-api/package-lock.json
       - run: npm ci
       - run: npm run db:generate
+      - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
-      - run: npm run build
       - run: npm test
-      - run: npm run db:deploy
+      - run: npm run test:randomize
+      - run: npm run test:coverage

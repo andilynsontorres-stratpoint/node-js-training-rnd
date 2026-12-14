@@ -1,0 +1,15 @@
+meta {
+  name: tasks-complete
+  type: http
+  seq: 12
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/tasks/1/complete
+  body: none
+  auth: none
+}
+
+docs {
+  Marks a task as done (idempotent). Run tasks-create first so id 1 exists.
+}

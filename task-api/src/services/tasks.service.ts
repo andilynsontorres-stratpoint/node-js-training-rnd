@@ -111,6 +111,12 @@ export async function updateTask(id: number, input: UpdateTaskInput): Promise<Ta
   return prisma.task.update({ where: { id }, data: toUpdateData(input, existing) });
 }
 
+export async function completeTask(id: number): Promise<Task> {
+  // Reuse the existing transition so completedAt is set only on the first
+  // transition to done and stays stable on repeat calls.
+  return updateTask(id, { status: "done" });
+}
+
 export async function deleteTask(id: number): Promise<void> {
   const existing = await prisma.task.findUnique({ where: { id } });
   if (!existing) throw new NotFoundError("Task not found");

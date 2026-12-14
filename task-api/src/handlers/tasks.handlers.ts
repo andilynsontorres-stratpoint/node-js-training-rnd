@@ -9,6 +9,7 @@ import {
 } from "../schemas/task.ts";
 import { validated } from "../middleware/validate.ts";
 import {
+  completeTask,
   createTask,
   deleteTask,
   getTaskById,
@@ -38,6 +39,12 @@ export async function patchTaskHandler(req: Request, res: Response): Promise<voi
   const { id } = validated(req, "params", taskParamsSchema);
   const input = validated(req, "body", updateTaskSchema);
   const task = await updateTask(id, input);
+  res.status(200).json(taskResponseSchema.parse(task));
+}
+
+export async function completeTaskHandler(req: Request, res: Response): Promise<void> {
+  const { id } = validated(req, "params", taskParamsSchema);
+  const task = await completeTask(id);
   res.status(200).json(taskResponseSchema.parse(task));
 }
 

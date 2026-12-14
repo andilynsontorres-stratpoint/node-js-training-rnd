@@ -1,5 +1,7 @@
 # Task API — Day 0 scaffold
 
+[![CI](https://github.com/andilynsontorres-stratpoint/node-js-training-rnd/actions/workflows/ci.yml/badge.svg)](https://github.com/andilynsontorres-stratpoint/node-js-training-rnd/actions/workflows/ci.yml)
+
 Production-grade starting point for the reference Task API described in
 `docs/arch-docs/Node.js Developer Training Program — Solution Design.md`. It ships structure and
 standards only: no business logic, no live database access, no external services, and no UI.

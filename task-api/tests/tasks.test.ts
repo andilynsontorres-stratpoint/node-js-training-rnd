@@ -1,23 +1,15 @@
 import { afterAll, beforeEach, describe, expect, it } from "@jest/globals";
 import request from "supertest";
 import { app } from "./helpers/app.ts";
-import { prisma } from "../src/db.ts";
-
-async function resetDb(): Promise<void> {
-  await prisma.taskTag.deleteMany();
-  await prisma.task.deleteMany();
-  await prisma.tag.deleteMany();
-  await prisma.user.deleteMany();
-  await prisma.user.create({ data: { id: 1, email: "test.user@example.test", name: "Test User" } });
-}
+import { disconnectDatabase, prisma, resetDatabase } from "./helpers/db.ts";
 
 describe("/api/v1/tasks (v2 Prisma)", () => {
   beforeEach(async () => {
-    await resetDb();
+    await resetDatabase();
   });
 
   afterAll(async () => {
-    await prisma.$disconnect();
+    await disconnectDatabase();
   });
 
   it("GET /api/v1/tasks returns an empty paginated list initially", async () => {

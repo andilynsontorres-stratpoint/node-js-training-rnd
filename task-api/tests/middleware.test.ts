@@ -78,3 +78,28 @@ describe("mock API-key auth", () => {
     expect(response.body).toEqual({ ok: true });
   });
 });
+
+describe("error handler safety", () => {
+  it("never leaks stack traces or internal messages on unexpected errors", async () => {
+    const boomApp = express();
+    boomApp.use(requestId);
+    boomApp.get("/boom", () => {
+      throw new Error("kaboom secret");
+    });
+    boomApp.use(notFoundHandler);
+    boomApp.use(errorHandler);
+
+    const response = await request(boomApp).get("/boom").set("x-request-id", "trace-500");
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({
+      error: {
+        code: "INTERNAL_ERROR",
+        message: "Internal server error",
+        requestId: "trace-500",
+      },
+    });
+    expect(JSON.stringify(response.body)).not.toMatch(/stack|kaboom|\\bat\\s+/);
+    expect(response.body.error).not.toHaveProperty("details");
+  });
+});

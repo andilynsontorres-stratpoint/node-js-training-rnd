@@ -19,7 +19,9 @@
     "db:migrate": "prisma migrate dev --config prisma7.config.ts",
     "db:deploy": "prisma migrate deploy --config prisma7.config.ts",
     "db:seed": "tsx prisma/seed.ts",
-    "prepare": "cd .. && husky"
+    "prepare": "cd .. && husky",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage",
+    "test:randomize": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --randomize"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "7.10.1",
