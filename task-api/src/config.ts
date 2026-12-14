@@ -1,13 +1,12 @@
 import "dotenv/config";
+import { z } from "zod";
 import { envSchema, type Env } from "./schemas/env.ts";
 
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  const issues = parsed.error.issues
-    .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
-    .join("; ");
-  process.stderr.write(`Invalid environment configuration: ${issues}\n`);
+  // Fail fast before the server, database or logger read a half-valid config.
+  process.stderr.write(`Invalid environment configuration:\n${z.prettifyError(parsed.error)}\n`);
   process.exit(1);
 }
 

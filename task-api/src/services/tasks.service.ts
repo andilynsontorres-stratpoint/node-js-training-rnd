@@ -1,23 +1,10 @@
 import { prisma } from "../db.ts";
 import { NotFoundError } from "../errors.ts";
+import type { Prisma, Task } from "../generated/prisma/client.ts";
 import type { CreateTaskInput, ListTasksQuery, UpdateTaskInput } from "../schemas/task.ts";
-import type { Prisma } from "../generated/prisma/client.ts";
-
-export interface TaskRecord {
-  id: number;
-  title: string;
-  description: string | null;
-  status: string;
-  dueDate: Date | null;
-  priority: number | null;
-  completedAt: Date | null;
-  userId: number;
-  createdAt: Date;
-  updatedAt: Date;
-}
 
 export interface ListTasksResult {
-  data: TaskRecord[];
+  data: Task[];
   meta: {
     page: number;
     pageSize: number;
@@ -35,6 +22,50 @@ function whereFor(query: ListTasksQuery): Prisma.TaskWhereInput {
     where.OR = [{ title: { contains: query.q } }, { description: { contains: query.q } }];
   }
   return where;
+}
+
+// Zod input -> Prisma persistence shape. The `satisfies` check is the
+// compile-time guard that the request contract and the model stay aligned.
+function toCreateData(input: CreateTaskInput): Prisma.TaskUncheckedCreateInput {
+  const data = {
+    title: input.title,
+    description: input.description ?? null,
+    status: input.status,
+    dueDate: input.dueDate ? new Date(input.dueDate) : null,
+    priority: input.priority ?? null,
+    completedAt: input.status === "done" ? new Date() : null,
+    userId: input.userId,
+  } satisfies Prisma.TaskUncheckedCreateInput;
+
+  return data;
+}
+
+function toUpdateData(
+  input: UpdateTaskInput,
+  existing: Pick<Task, "status">,
+): Prisma.TaskUpdateInput {
+  const data = {
+    ...(input.title !== undefined ? { title: input.title } : {}),
+    ...(input.description !== undefined ? { description: input.description } : {}),
+    ...(input.status !== undefined
+      ? {
+          status: input.status,
+          completedAt:
+            input.status === "done" && existing.status !== "done"
+              ? new Date()
+              : input.status !== "done" && existing.status === "done"
+                ? null
+                : undefined,
+        }
+      : {}),
+    ...(input.dueDate !== undefined
+      ? { dueDate: input.dueDate ? new Date(input.dueDate) : null }
+      : {}),
+    ...(input.priority !== undefined ? { priority: input.priority } : {}),
+    ...(input.userId !== undefined ? { user: { connect: { id: input.userId } } } : {}),
+  } satisfies Prisma.TaskUpdateInput;
+
+  return data;
 }
 
 export async function listTasks(query: ListTasksQuery): Promise<ListTasksResult> {
@@ -63,43 +94,21 @@ export async function listTasks(query: ListTasksQuery): Promise<ListTasksResult>
   };
 }
 
-export async function createTask(input: CreateTaskInput): Promise<TaskRecord> {
-  return prisma.task.create({
-    data: {
-      title: input.title,
-      description: input.description ?? null,
-      status: input.status,
-      dueDate: input.dueDate ? new Date(input.dueDate) : null,
-      priority: input.priority ?? null,
-      completedAt: input.status === "done" ? new Date() : null,
-      userId: input.userId,
-    },
-  });
+export async function createTask(input: CreateTaskInput): Promise<Task> {
+  return prisma.task.create({ data: toCreateData(input) });
 }
 
-export async function getTaskById(id: number): Promise<TaskRecord> {
+export async function getTaskById(id: number): Promise<Task> {
   const task = await prisma.task.findUnique({ where: { id } });
   if (!task) throw new NotFoundError("Task not found");
   return task;
 }
 
-export async function updateTask(id: number, input: UpdateTaskInput): Promise<TaskRecord> {
+export async function updateTask(id: number, input: UpdateTaskInput): Promise<Task> {
   const existing = await prisma.task.findUnique({ where: { id } });
   if (!existing) throw new NotFoundError("Task not found");
 
-  const data: Prisma.TaskUpdateInput = {};
-  if (input.title !== undefined) data.title = input.title;
-  if (input.description !== undefined) data.description = input.description;
-  if (input.status !== undefined) {
-    data.status = input.status;
-    if (input.status === "done" && existing.status !== "done") data.completedAt = new Date();
-    if (input.status !== "done" && existing.status === "done") data.completedAt = null;
-  }
-  if (input.dueDate !== undefined) data.dueDate = input.dueDate ? new Date(input.dueDate) : null;
-  if (input.priority !== undefined) data.priority = input.priority;
-  if (input.userId !== undefined) data.user = { connect: { id: input.userId } };
-
-  return prisma.task.update({ where: { id }, data });
+  return prisma.task.update({ where: { id }, data: toUpdateData(input, existing) });
 }
 
 export async function deleteTask(id: number): Promise<void> {

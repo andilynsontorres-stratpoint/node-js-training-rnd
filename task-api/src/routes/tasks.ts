@@ -16,13 +16,13 @@ import {
 
 export const tasksRouter = Router();
 
-tasksRouter.get("/", validate(listTasksQuerySchema, "query"), listTasksHandler);
-tasksRouter.post("/", validate(createTaskSchema, "body"), createTaskHandler);
-tasksRouter.get("/:id", validate(taskParamsSchema, "params"), getTaskHandler);
+tasksRouter.get("/", validate({ query: listTasksQuerySchema }), listTasksHandler);
+tasksRouter.post("/", validate({ body: createTaskSchema }), createTaskHandler);
+tasksRouter.get("/:id", validate({ params: taskParamsSchema }), getTaskHandler);
+// Params and body validate together so one 400 reports every problem.
 tasksRouter.patch(
   "/:id",
-  validate(taskParamsSchema, "params"),
-  validate(updateTaskSchema, "body"),
+  validate({ params: taskParamsSchema, body: updateTaskSchema }),
   patchTaskHandler,
 );
-tasksRouter.delete("/:id", validate(taskParamsSchema, "params"), deleteTaskHandler);
+tasksRouter.delete("/:id", validate({ params: taskParamsSchema }), deleteTaskHandler);

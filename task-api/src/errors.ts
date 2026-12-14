@@ -1,4 +1,4 @@
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 
 export interface FieldDetail {
   path: string;
@@ -60,17 +60,41 @@ function prismaCode(err: unknown): string | undefined {
   return typeof code === "string" ? code : undefined;
 }
 
+// Zod issues arrive with one entry per field, plus form-level entries for
+// strict-object and cross-field failures. The M05 envelope only knows
+// { path, message }, so this is the single place that flattens them.
+export function toFieldDetails(error: ZodError): FieldDetail[] {
+  // ZodError defaults to ZodError<unknown>; flattenError only needs the issue
+  // list at runtime, so the generic is narrowed for its return type.
+  const { fieldErrors, formErrors } = z.flattenError(error) as {
+    fieldErrors: Record<string, string[] | undefined>;
+    formErrors: string[];
+  };
+  const details: FieldDetail[] = [];
+
+  for (const [path, messages] of Object.entries(fieldErrors)) {
+    for (const message of messages ?? []) {
+      details.push({ path: path || "(root)", message });
+    }
+  }
+  for (const message of formErrors) {
+    details.push({ path: "(root)", message });
+  }
+
+  return details;
+}
+
 // One mapping point for every error path: AppError, ZodError, Express JSON
 // parsing, and the Prisma codes named in the architecture document.
 export function toAppError(err: unknown): AppError {
   if (err instanceof AppError) return err;
 
   if (err instanceof ZodError) {
-    const details = err.issues.map((issue) => ({
-      path: issue.path.join(".") || "(root)",
-      message: issue.message,
-    }));
-    return new BadRequestError("Request validation failed", "VALIDATION_ERROR", details);
+    return new BadRequestError(
+      "Request validation failed",
+      "VALIDATION_ERROR",
+      toFieldDetails(err),
+    );
   }
 
   if (err instanceof SyntaxError && "status" in err && err.status === 400) {

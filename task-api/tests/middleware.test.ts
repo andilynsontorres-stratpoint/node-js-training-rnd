@@ -15,9 +15,13 @@ function makeTestApp() {
   app.post("/throws", () => {
     throw new BadRequestError("Bad input", "BAD_REQUEST", [{ path: "field", message: "Required" }]);
   });
-  app.post("/validated", validate(z.object({ title: z.string().min(1) })), (_req, res) => {
-    res.status(200).json({ ok: true });
-  });
+  app.post(
+    "/validated",
+    validate({ body: z.object({ title: z.string().min(1) }) }),
+    (_req, res) => {
+      res.status(200).json({ ok: true });
+    },
+  );
   app.get("/protected", mockApiKey, (_req, res) => {
     res.status(200).json({ ok: true });
   });

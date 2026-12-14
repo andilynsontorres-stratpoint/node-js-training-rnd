@@ -24,4 +24,6 @@ assert {
   res.body.error.message: eq Request validation failed
   res.body.error.requestId: isString
   res.body.error.details: isArray
+  res.body.error.details[0].path: isString
+  res.body.error.details[0].message: isString
 }

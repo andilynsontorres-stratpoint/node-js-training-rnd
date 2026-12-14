@@ -19,4 +19,6 @@ assert {
   res.body.error.code: eq VALIDATION_ERROR
   res.body.error.requestId: isString
   res.body.error.details: isArray
+  res.body.error.details[0].path: eq (root)
+  res.body.error.details[0].message: eq At least one field must be provided
 }

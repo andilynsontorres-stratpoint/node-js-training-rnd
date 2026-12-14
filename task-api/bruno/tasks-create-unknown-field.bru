@@ -1,0 +1,27 @@
+meta {
+  name: Tasks - create unknown field
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tasks
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Strict schema",
+    "userId": 1,
+    "internalNote": "should be rejected"
+  }
+}
+
+assert {
+  res.status: 400
+  res.body.error.code: eq VALIDATION_ERROR
+  res.body.error.details: isArray
+  res.body.error.details[0].path: eq (root)
+  res.body.error.details[0].message: eq Unrecognized key: "internalNote"
+}

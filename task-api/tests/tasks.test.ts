@@ -66,6 +66,9 @@ describe("/api/v1/tasks (v2 Prisma)", () => {
         expect.objectContaining({ path: "userId" }),
       ]),
     );
+    for (const detail of response.body.error.details) {
+      expect(Object.keys(detail).sort()).toEqual(["message", "path"]);
+    }
   });
 
   it("GET /api/v1/tasks/:id returns a task", async () => {

@@ -1,0 +1,20 @@
+meta {
+  name: Tasks - list invalid query
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tasks?pageSize=101
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: 400
+  res.body.error.code: eq VALIDATION_ERROR
+  res.body.error.message: eq Request validation failed
+  res.body.error.details: isArray
+  res.body.error.details[0].path: eq pageSize
+  res.body.error.details[0].message: eq pageSize must be at most 100
+}

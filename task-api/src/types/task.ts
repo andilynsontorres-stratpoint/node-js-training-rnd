@@ -3,10 +3,11 @@ import type {
   CreateTaskInput,
   ListTasksQuery,
   TaskParams,
+  TaskResponse,
   UpdateTaskInput,
 } from "../schemas/task.ts";
 
-export type { Task, CreateTaskInput, ListTasksQuery, TaskParams, UpdateTaskInput };
+export type { Task, CreateTaskInput, ListTasksQuery, TaskParams, TaskResponse, UpdateTaskInput };
 
 export interface ListTasksMeta {
   page: number;
